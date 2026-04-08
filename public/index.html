@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PM Sentinel - 预测市场语义缝隙分析器</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <h1>PM Sentinel</h1>
+        <span class="tagline">预测市场语义缝隙分析器</span>
+      </div>
+      <div class="header-controls">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="搜索市场...">
+          <button id="searchBtn">搜索</button>
+        </div>
+        <button id="refreshBtn" class="btn-icon" title="刷新数据">↻</button>
+        <select id="langSelect" class="lang-select" title="AI 分析语言">
+          <option value="zh-TW">繁體中文</option>
+          <option value="zh-CN">简体中文</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Dashboard View -->
+    <div id="dashboardView">
+      <div class="toolbar">
+        <div class="filters">
+          <select id="riskFilter">
+            <option value="all">全部风险等级</option>
+            <option value="critical">Critical</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+          <select id="dimensionFilter">
+            <option value="all">全部维度</option>
+            <option value="Who">Who (主语)</option>
+            <option value="What">What (动作)</option>
+            <option value="When">When (时间)</option>
+            <option value="Where">Where (空间)</option>
+            <option value="Pattern">漏洞模式</option>
+          </select>
+          <select id="sortSelect">
+            <option value="risk">按风险评分</option>
+            <option value="volume">按24h交易量</option>
+            <option value="liquidity">按流动性</option>
+          </select>
+        </div>
+        <div class="stats" id="globalStats"></div>
+      </div>
+
+      <div id="marketGrid" class="market-grid">
+        <div class="loading">正在从 Polymarket 加载市场数据...</div>
+      </div>
+
+      <div class="pagination">
+        <button id="prevPage" disabled>← 上一页</button>
+        <span id="pageInfo">-</span>
+        <button id="nextPage">下一页 →</button>
+      </div>
+    </div>
+
+    <!-- Detail View -->
+    <div id="detailView" class="hidden">
+      <button id="backBtn" class="btn-back">← 返回列表</button>
+
+      <div class="detail-layout">
+        <!-- Left: Market Info -->
+        <div class="detail-left">
+          <div class="card">
+            <div class="detail-risk-badge" id="detailRiskBadge"></div>
+            <h2 id="detailQuestion" class="detail-question"></h2>
+            <div class="detail-meta">
+              <span id="detailCategory"></span>
+              <span id="detailVolume"></span>
+              <span id="detailEndDate"></span>
+            </div>
+            <div class="detail-odds" id="detailOdds"></div>
+          </div>
+
+          <div class="card">
+            <h3>结算细则 (Resolution Criteria)</h3>
+            <div id="detailDescription" class="description-text"></div>
+            <div id="detailResSource" class="res-source"></div>
+          </div>
+
+          <div class="card" id="breakdownCard" style="display:none">
+            <h3>AI 细则拆解</h3>
+            <div id="breakdownContent" class="breakdown-content"></div>
+          </div>
+        </div>
+
+        <!-- Right: Analysis -->
+        <div class="detail-right">
+          <div class="card">
+            <div class="card-title-row">
+              <h3>风险评分</h3>
+              <button id="deepAnalyzeBtn" class="btn-deep" style="display:none">AI 深度分析</button>
+            </div>
+            <div id="deepStatus" class="deep-status" style="display:none"></div>
+            <div id="detailAnalysisSource"></div>
+            <div class="score-display">
+              <div class="score-circle" id="scoreCircle">
+                <span class="score-number" id="scoreNumber"></span>
+                <span class="score-label">/ 100</span>
+              </div>
+              <div class="score-breakdown" id="scoreBreakdown"></div>
+            </div>
+          </div>
+
+          <div id="analysisSummary"></div>
+
+          <div id="streamOutput" class="stream-output" style="display:none"></div>
+
+          <div class="card">
+            <h3>检测到的语义缝隙</h3>
+            <div id="gapsList" class="gaps-list"></div>
+          </div>
+
+          <div class="card">
+            <h3>边缘场景 (Edge Cases)</h3>
+            <div id="edgeCasesList" class="edge-cases-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
